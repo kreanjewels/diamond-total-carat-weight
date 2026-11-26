@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Total carat weight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ed;color:#242825;font:1rem system-ui,sans-serif;padding:clamp(1rem,6vw,5rem)}main{max-width:36rem;margin:auto;background:white;border:1px solid #ddd8cd;border-radius:1rem;padding:clamp(1rem,6vw,2.5rem)}h1{font:2.2rem Georgia,serif;margin:0}p{line-height:1.6}label{display:block;margin-top:1rem;font-weight:600}input,textarea{display:block;width:100%;margin:.35rem 0;padding:.7rem;border:1px solid #737970;border-radius:.4rem;font:inherit}button{margin-top:1rem;padding:.7rem 1rem;border:0;border-radius:.4rem;background:#24463a;color:white;font:inherit;cursor:pointer}output{display:block;padding:1rem;background:#edf3ef;border-radius:.4rem;margin-top:1rem;font-weight:700;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>Total carat weight</h1><p>Enter one stone weight per line in carats.</p>
+<form>
+<label>Stone weights (ct)<textarea name="first" rows="6" required>0.25
+1.50</textarea></label>
+<button>Calculate</button><output aria-live="polite">Enter values and select Calculate.</output>
+</form>
+</main>
+<script>
+const form = document.querySelector("form");
+const result = form.querySelector("output");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const entries = data.get("first").trim().split(/\s+/);
+  const values = entries.map(Number);
+  if (entries.some(entry => !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(entry)) || values.some(value => !Number.isFinite(value) || value <= 0)) {
+    result.textContent = "Enter positive numbers only.";
+    return;
+  }
+  const answer = values.reduce((total, weight) => total + weight, 0);
+  result.textContent = Number.isFinite(answer)
+    ? answer.toLocaleString("en", { maximumFractionDigits: 3, minimumFractionDigits: 0 }) + " ct"
+    : "The result exceeds the supported range.";
+});
+</script>
+</html>
